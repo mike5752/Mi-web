@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" type="text/css" href="pagina.css">
+	<title>Mi página</title>
+</head>
+<body>
+    <header>
+        <h1>🎮 Juegos de Consola 🎮</h1>
+        <p>Explora lo mejor de Silent Hill, Resident Evil, Spider-Man, Pokémon y Digimon</p>
+    </header>
+
+    <nav>
+        <span class="menu-icon">☰</span>
+        <div class="nav-links">
+            <a href="#silent">Silent Hill</a>
+            <a href="#resident">Resident Evil</a>
+            <a href="#spiderman">Spider-Man</a>
+            <a href="#pokemon">Pokémon</a>
+            <a href="#digimon">Digimon</a>
+            <a href="#honores">Honores</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="silent">
+            <h2>Silent Hill</h2>
+            <p>Una saga de terror psicológico que combina ambientes oscuros, música inquietante y narrativas profundas. Es conocida por su atmósfera perturbadora y su simbolismo.</p>
+
+            <div class="carousel">
+                <img src="si1.jpg" class="active" alt="Silent Hill PS1">
+                <img src="si.jpg" alt="Silent Hill 2">
+                <img src="silent.jpg" alt="Silent Hill 3">
+                <button class="prev">❮</button>
+                <button class="next">❯</button>
+            </div>
+        </section>
+
+        <section id="resident">
+            <h2>Resident Evil</h2>
+            <p>La icónica saga de supervivencia y horror creada por Capcom. Con zombis, conspiraciones biológicas y acción intensa, redefinió el género survival horror.</p>
+
+            <div class="carousel">
+                <img src="re2.jpg" class="active" alt="Resident Evil 2 Remake">
+                <img src="re4.jpg" alt="Resident Evil 4 Remake">
+                <img src="re9.jpg" alt="Resident Evil Village">
+                <button class="prev">❮</button>
+                <button class="next">❯</button>
+            </div>
+        </section>
+
+        <section id="spiderman">
+            <h2>Spider-Man</h2>
+            <p>Los videojuegos de Spider-Man destacan por su fluido sistema de movimiento, combates dinámicos y emocionantes historias que conectan con los cómics y el cine.</p>
+
+            <div class="carousel">
+                <img src="man.jpg" class="active" alt="Spider-Man PS4">
+                <img src="miles.jpg" alt="Spider-Man Miles Morales">
+                <button class="prev">❮</button>
+                <button class="next">❯</button>
+            </div>
+        </section>
+
+        <section id="pokemon">
+            <h2>Pokémon</h2>
+            <p>Desde su aparición en Game Boy, Pokémon ha capturado el corazón de millones. Atrapa, entrena y lucha con criaturas en un universo lleno de aventuras.</p>
+
+            <div class="carousel">
+                <img src="red.jpg" class="active" alt="Pokémon Rojo">
+                <img src="pe.jpg" alt="Pokémon Espada y Escudo">
+                <img src="pokemon.jpg" alt="Pokémon Escarlata y Púrpura">
+                <button class="prev">❮</button>
+                <button class="next">❯</button>
+            </div>
+        </section>
+
+        <section id="digimon">
+            <h2>Digimon</h2>
+            <p>Digimon ofrece una experiencia más narrativa y estratégica. Sus juegos mezclan la crianza de criaturas digitales con emocionantes historias.</p>
+
+            <div class="carousel">
+                <img src="di.jpg" class="active" alt="Digimon World PS1">
+                <img src="e.jpg" alt="Digimon Story Cyber Sleuth">
+                <button class="prev">❮</button>
+                <button class="next">❯</button>
+            </div>
+        </section>
+
+        <section id="honores">
+            <h2>🏆 Menciones Honorificas</h2>
+            <p>Estos son los juegos más destacados de cada saga, reconocidos por crítica y fans:</p>
+            <ul>
+                <li><strong>Silent Hill Shattered Memories</strong> – Mejor historia y ambientación psicológica.</li>
+                <img src="tom.jpg">
+                <li><strong>Resident Evil 4 (2005)</strong> – Acción y terror perfectamente equilibrados.</li>
+                <img src="2005.jpg">
+                <li><strong>Spider-Man 2 (PS5)</strong> – Jugabilidad fluida y narrativa cinematográfica.</li>
+                <img src="spider.jpg">
+                <li><strong>Pokémon Rojo y Azul</strong> – Inicio de una leyenda mundial.</li>
+                <img src="po.jpg">
+                <li><strong>Digimon World Next Order</strong> – Mejor historia y estilo visual de la saga.</li>
+                <img src="digmon.jpg">
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Juegos de Consola | Creado por Michael Kenneth Ramírez Condori</p>
+    </footer>
+
+    <script>
+        // ----- Menú hamburguesa -----
+        const menuIcon = document.querySelector('.menu-icon');
+        const navLinks = document.querySelector('.nav-links');
+        menuIcon.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // ----- Carruseles -----
+        document.querySelectorAll('.carousel').forEach(carousel => {
+            const images = carousel.querySelectorAll('img');
+            const prev = carousel.querySelector('.prev');
+            const next = carousel.querySelector('.next');
+            let index = 0;
+
+            function show(i) {
+                images.forEach(img => img.classList.remove('active'));
+                images[i].classList.add('active');
+            }
+
+            prev.addEventListener('click', () => {
+                index = (index - 1 + images.length) % images.length;
+                show(index);
+            });
+
+            next.addEventListener('click', () => {
+                index = (index + 1) % images.length;
+                show(index);
+            });
+
+            setInterval(() => {
+                index = (index + 1) % images.length;
+                show(index);
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
